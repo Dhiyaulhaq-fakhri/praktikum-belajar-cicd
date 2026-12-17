@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Credits</title>
+
+        <!-- Tailwind via CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- Font pixel ala Minecraft (Press Start 2P dari Google Fonts) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+        />
+
+        <style>
+        /* Font pixel dipakai global */
+        body {
+            font-family: "Press Start 2P", monospace;
+        }
+
+        /* Background laut/alam, fixed biar tidak ikut scroll */
+        .bg-wallpaper {
+            background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Overlay gelap biar teks kebaca */
+        .bg-wallpaper::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 0;
+        }
+
+        /* Scroll halus */
+        html {
+            scroll-behavior: smooth;
+        }
+        </style>
+    </head>
+
+    <body class="bg-wallpaper text-white">
+        <!-- Konten utama, di atas overlay -->
+        <main
+        class="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 py-32 text-center"
+        >
+        <!-- Judul -->
+        <h1
+            class="text-2xl md:text-4xl mb-12 tracking-widest drop-shadow-[3px_3px_0_rgba(0,0,0,0.8)]"
+        >
+            CREDITS
+        </h1>
+
+        <!-- Daftar credit, dibikin tinggi biar bisa discroll -->
+        <div
+            class="space-y-10 text-sm md:text-base leading-relaxed drop-shadow-[2px_2px_0_rgba(0,0,0,0.8)]"
+        >
+            <div>
+            <p class="text-yellow-300 mb-2">GAME DESIGN</p>
+            <p>Nama Kamu</p>
+            </div>
+
+            <div>
+            <p class="text-yellow-300 mb-2">PROGRAMMER</p>
+            <p>Nama Kamu</p>
+            <p>Nama Teman</p>
+            </div>
+
+            <div>
+            <p class="text-yellow-300 mb-2">ART &amp; VISUAL</p>
+            <p>Nama Kamu</p>
+            </div>
+
+            <div>
+            <p class="text-yellow-300 mb-2">MUSIC</p>
+            <p>Nama Kamu</p>
+            </div>
+
+            <div>
+            <p class="text-yellow-300 mb-2">SPECIAL THANKS</p>
+            <p>Keluarga</p>
+            <p>Teman-teman</p>
+            <p>Dan kamu yang baca ini</p>
+            </div>
+
+            <div class="pt-10">
+            <p class="text-yellow-300 mb-2">MADE WITH</p>
+            <p>HTML + Tailwind CSS</p>
+            <p>GitHub Pages</p>
+            </div>
+
+            <div class="pt-16 text-xs opacity-70">
+            <p>© 2025 Nama Kamu</p>
+            </div>
+        </div>
+        </main>
+    </body>
+</html>
