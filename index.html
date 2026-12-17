@@ -43,6 +43,18 @@
         html {
             scroll-behavior: smooth;
         }
+
+        /* Animasi fade-in saat elemen masuk layar */
+        .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.show {
+        opacity: 1;
+        transform: translateY(0);
+        }
+
         </style>
     </head>
 
@@ -62,28 +74,28 @@
         <div
             class="space-y-10 text-sm md:text-base leading-relaxed drop-shadow-[2px_2px_0_rgba(0,0,0,0.8)]"
         >
-            <div>
+            <div class="fade-in">
             <p class="text-yellow-300 mb-2">GAME DESIGN</p>
             <p>Dhiyaulhaq fakhri mohammad</p>
             </div>
 
-            <div>
+            <div class="fade-in">
             <p class="text-yellow-300 mb-2">PROGRAMMER</p>
             <p>Dhiyaulhaq fakhri mohammad</p>
             <p>Nama Teman</p>
             </div>
 
-            <div>
+            <div class="fade-in">
             <p class="text-yellow-300 mb-2">ART &amp; VISUAL</p>
             <p>Dhiyaulhaq fakhri mohammad</p>
             </div>
 
-            <div>
+            <div class="fade-in">
             <p class="text-yellow-300 mb-2">MUSIC</p>
             <p>Dhiyaulhaq fakhri mohammad</p>
             </div>
 
-            <div>
+            <div class="fade-in">
             <p class="text-yellow-300 mb-2">SPECIAL THANKS</p>
             <p>Keluarga</p>
             <p>Teman-teman</p>
@@ -101,5 +113,17 @@
             </div>
         </div>
         </main>
+
+        <script>
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+                });
+            }, { threshold: 0.2 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        </script>
     </body>
 </html>

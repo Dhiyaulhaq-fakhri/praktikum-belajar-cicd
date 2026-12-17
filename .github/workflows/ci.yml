@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cek file HTML ada
+        run: test -f index.html && echo "index.html ditemukan"
+
+      - name: Cek tidak ada link http:// (harus https)
+        run: |
+          if grep -rn "http://" index.html; then
+            echo "Ada link http:// yang tidak aman"
+            exit 1
+          else
+            echo "Semua link aman"
+          fi
+
+      - name: Cek ukuran file tidak kebesaran
+        run: |
+          SIZE=$(stat -c%s index.html)
+          echo "Ukuran index.html: $SIZE bytes"
+          if [ "$SIZE" -gt 500000 ]; then
+            echo "File terlalu besar (>500KB)"
+            exit 1
+          fi
