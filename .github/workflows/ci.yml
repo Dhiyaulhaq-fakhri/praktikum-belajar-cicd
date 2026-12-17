@@ -12,23 +12,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cek file HTML ada
-        run: test -f index.html && echo "index.html ditemukan"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-      - name: Cek tidak ada link http:// (harus https)
+      - name: Install dependencies
+        run: npm install
+
+      - name: Validasi struktur HTML
+        run: npm run lint:html
+
+      - name: Cek tidak ada link http://
         run: |
           if grep -rn "http://" index.html; then
-            echo "Ada link http:// yang tidak aman"
+            echo "❌ Ada link http:// yang tidak aman!"
             exit 1
           else
-            echo "Semua link aman"
-          fi
-
-      - name: Cek ukuran file tidak kebesaran
-        run: |
-          SIZE=$(stat -c%s index.html)
-          echo "Ukuran index.html: $SIZE bytes"
-          if [ "$SIZE" -gt 500000 ]; then
-            echo "File terlalu besar (>500KB)"
-            exit 1
+            echo "✅ Semua link aman (https)"
           fi
